@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ece2d0">
+<meta name="description" content="ろくろで器の形を整え、釉薬と窯の温度で焼き上がりを決める陶芸帖。注文12件・今日の注文・器の棚と位つき。">
+<title>陶芸帖（Tōgei-chō）</title>
+<style>
+:root{color-scheme:light;--paper:#ece2d0;--surface:#fbf6ea;--ink:#2c241b;--muted:#6f5f4c;--clay:#9a4a2f;--clay2:#b85c38;--kiln:#3a2c22;--line:#d8c6a4;--celadon:#5f8575;--gold:#a5761f;--focus:#24507a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;line-height:1.65}
+.skip{position:absolute;left:-9999px;min-height:48px;display:inline-flex;align-items:center}.skip:focus{left:12px;top:12px;background:#fff;padding:12px;z-index:5}
+header,main,footer{max-width:1020px;margin:auto;padding:20px}header{padding-top:36px}
+h1{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:clamp(2.3rem,7vw,3.7rem);margin:0;letter-spacing:.1em}
+.lede{color:var(--muted);max-width:44em}
+.rank{display:flex;gap:18px;flex-wrap:wrap;font-variant-numeric:tabular-nums}.rank b{color:var(--clay)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 2px 6px rgba(80,55,25,.12),0 14px 34px rgba(80,55,25,.10);margin:18px 0}
+h2{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;margin:.1em 0 .5em;letter-spacing:.06em}
+.stage{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start}
+.wheel{background:radial-gradient(ellipse 72% 36% at 50% 90%,#c9b18a 0 55%,transparent 72%),linear-gradient(180deg,#f6ecd8,#e7d7ba);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.wheel svg{width:min(100%,420px);height:auto;display:block;margin:auto}
+.readout{font-variant-numeric:tabular-nums;color:var(--muted);min-height:3.3em}
+.readout b{color:var(--ink)}
+label.ctl{display:block;margin:14px 0 2px;font-weight:700}
+label.ctl output{float:right;font-variant-numeric:tabular-nums;color:var(--clay)}
+input[type=range]{width:100%;min-height:48px;accent-color:var(--clay);margin:0}
+.hint{color:var(--muted);font-size:.9rem;margin:0}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.btn{min-height:48px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 16px;cursor:pointer;font:inherit;color:var(--ink)}
+.btn.primary{background:var(--clay);border-color:var(--clay);color:#fff;font-weight:700}
+.btn[aria-pressed=true]{background:var(--kiln);color:#fff;border-color:var(--kiln)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.status{min-height:1.7em;font-weight:700}
+.glazes{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px}
+.glaze{min-height:64px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;font:inherit;padding:8px;text-align:left;color:var(--ink)}
+.glaze i{display:block;height:18px;border-radius:5px;margin-bottom:5px;border:1px solid rgba(0,0,0,.18)}
+.glaze[aria-pressed=true]{outline:3px solid var(--clay);outline-offset:1px}
+.glaze:disabled{opacity:.5;cursor:not-allowed}
+.tempnote{font-variant-numeric:tabular-nums}
+.orders{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;padding:0;margin:0;list-style:none}
+.orders li{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.orders li.done{border-color:var(--celadon);background:#eef4ef}
+.orders li.ready{outline:3px solid var(--gold);outline-offset:1px}
+.orders .mark{font-weight:800;color:var(--celadon)}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px}
+.piece{border:1px solid var(--line);border-radius:10px;background:#fff;padding:8px;text-align:center}
+.piece svg{width:100%;height:auto;display:block}
+.piece p{margin:4px 0;font-size:.86rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.piece button{min-height:48px;width:100%}
+.empty{color:var(--muted)}
+footer a{display:inline-flex;align-items:center;min-height:48px;color:var(--clay)}
+@media(max-width:760px){.stage{grid-template-columns:1fr}header,main,footer{padding:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+<header>
+<h1>陶芸帖</h1>
+<p class="lede">ろくろの上の土を、器の形に整える帖です。高さ・胴の張り・口の広さ・高台を決め、釉薬をかけて窯に入れます。温度が釉薬に合えばよく焼け、外れれば焼き不足や焼きすぎになります。注文に応える器を焼いて、棚に集めましょう。</p>
+<p class="rank" id="rankLine"></p>
+</header>
+<main id="main">
+<section class="panel" aria-labelledby="makeH">
+<h2 id="makeH">ろくろを回す</h2>
+<div class="stage">
+<div>
+<div class="wheel" id="wheel" aria-label="いま作っている器の姿"></div>
+<p class="readout" id="readout"></p>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+<div class="row">
+<button class="btn primary" id="shelveBtn" type="button">窯に入れて棚に収める</button>
+<button class="btn" id="svgBtn" type="button">SVGで保存</button>
+<button class="btn" id="undoBtn" type="button" disabled>棚から下ろした器を戻す</button>
+</div>
+</div>
+<div>
+<p class="hint">器の種類（注文を満たすと開きます）</p>
+<div class="row" id="typeRow" role="group" aria-label="器の種類"></div>
+<div id="sliders"></div>
+<p class="hint" style="margin-top:16px">釉薬（棚の器が増えると開きます）</p>
+<div class="glazes" id="glazeGrid"></div>
+<label class="ctl" for="temp">窯の温度 <output id="tempOut"></output></label>
+<input type="range" id="temp" min="1100" max="1350" step="10" value="1230">
+<p class="hint tempnote" id="tempNote"></p>
+</div>
+</div>
+</section>
+
+<section class="panel" aria-labelledby="dailyH">
+<h2 id="dailyH">今日の注文</h2>
+<p id="dailyText"></p>
+</section>
+
+<section class="panel" aria-labelledby="ordersH">
+<h2 id="ordersH">注文帖</h2>
+<p class="hint">金色の枠は、いまの器を焼けば満たせる注文です。1つの器で複数の注文に応えられます。</p>
+<ul class="orders" id="orderList"></ul>
+</section>
+
+<section class="panel" aria-labelledby="shelfH">
+<h2 id="shelfH">器の棚</h2>
+<div class="shelf" id="shelf"></div>
+<p class="empty" id="shelfEmpty">まだ器がありません。ろくろで形を決めて、窯に入れてみましょう。</p>
+<div class="row">
+<button class="btn" id="copyBtn" type="button">記録をコピー</button>
+<button class="btn" id="resetBtn" type="button">記録を消す</button>
+</div>
+</section>
+</main>
+<footer><a href="https://studysaltmuse.github.io/">← Museの工房へ戻る</a></footer>
+
+<script>
+"use strict";
+const TYPES=[
+ {id:"chawan",name:"茶碗",need:0,cap:1.0},
+ {id:"yunomi",name:"湯呑",need:0,cap:0.75},
+ {id:"kabin",name:"花瓶",need:3,cap:1.6},
+ {id:"sara",name:"皿",need:6,cap:0.5}
+];
+const GLAZES=[
+ {id:"hagi",name:"白萩",need:0,ideal:1230,light:"#f3e9d2",base:"#e2cf9f",dark:"#b08d4f",note:"やわらかな白"},
+ {id:"seiji",name:"青磁",need:0,ideal:1280,light:"#cfe3d4",base:"#7fa892",dark:"#44685a",note:"翡翠の緑"},
+ {id:"tenmoku",name:"天目",need:2,ideal:1300,light:"#6b4a33",base:"#33241a",dark:"#150d08",note:"黒に茶の斑"},
+ {id:"oribe",name:"織部",need:4,ideal:1200,light:"#9fc48a",base:"#4d7a3a",dark:"#2c4d22",note:"深い緑"},
+ {id:"shino",name:"志野",need:6,ideal:1250,light:"#f7efe2",base:"#e8d3b8",dark:"#c08a5e",note:"温かい白と緋色"},
+ {id:"ai",name:"藍釉",need:8,ideal:1270,light:"#7d9cc4",base:"#33507e",dark:"#1c2f4d",note:"深い藍"}
+];
+const PARAMS=[
+ {id:"height",name:"高さ",min:20,max:100,def:55},
+ {id:"belly",name:"胴の張り",min:20,max:100,def:62},
+ {id:"mouth",name:"口の広さ",min:15,max:100,def:70},
+ {id:"foot",name:"高台（足）の広さ",min:15,max:80,def:38}
+];
+function clamp(v,a,b){return Math.min(b,Math.max(a,v));}
+function firing(glaze,temp){const d=temp-glaze.ideal;if(d<-30)return{id:"under",name:"焼き不足",diff:d};if(d>30)return{id:"over",name:"焼きすぎ",diff:d};return{id:"good",name:"よく焼けた",diff:d};}
+function metrics(p){ // p: {type,height,belly,mouth,foot}
+ const t=TYPES.find(x=>x.id===p.type)||TYPES[0];
+ const r=p.belly/100, h=p.height/100;
+ const capacity=Math.round(t.cap*Math.PI*r*r*h*420);
+ const stability=clamp(Math.round(50+(p.foot-38)*1.1-(p.height-55)*0.7+(p.belly-60)*0.25),0,100);
+ const mouthRatio=Math.round(p.mouth/Math.max(1,p.belly)*100);
+ return{capacity,stability,mouthRatio};
+}
+const ORDERS=[
+ {id:"o1",text:"茶碗を、よく焼けた状態で",test:p=>p.type==="chawan"&&p.fire==="good"},
+ {id:"o2",text:"口の広い茶碗（口の広さ80以上）",test:p=>p.type==="chawan"&&p.mouth>=80},
+ {id:"o3",text:"背の高い湯呑（高さ75以上）",test:p=>p.type==="yunomi"&&p.height>=75},
+ {id:"o4",text:"青磁の器を、よく焼けた状態で",test:p=>p.glaze==="seiji"&&p.fire==="good"},
+ {id:"o5",text:"容量300ml以上の器",test:p=>metrics(p).capacity>=300},
+ {id:"o6",text:"どっしり安定した器（安定度75以上）",test:p=>metrics(p).stability>=75},
+ {id:"o7",text:"花瓶を、よく焼けた状態で",test:p=>p.type==="kabin"&&p.fire==="good"},
+ {id:"o8",text:"口のすぼまった花瓶（口の広さ35以下）",test:p=>p.type==="kabin"&&p.mouth<=35},
+ {id:"o9",text:"天目の器を、よく焼けた状態で",test:p=>p.glaze==="tenmoku"&&p.fire==="good"},
+ {id:"o10",text:"皿を、よく焼けた状態で",test:p=>p.type==="sara"&&p.fire==="good"},
+ {id:"o11",text:"平たい皿（高さ35以下・胴の張り80以上）",test:p=>p.type==="sara"&&p.height<=35&&p.belly>=80},
+ {id:"o12",text:"藍釉の器を、よく焼けた状態で",test:p=>p.glaze==="ai"&&p.fire==="good"}
+];
+const DAILY=[
+ {text:"よく焼けた器を1つ",test:p=>p.fire==="good"},
+ {text:"青磁か白萩の器を1つ",test:p=>p.glaze==="seiji"||p.glaze==="hagi"},
+ {text:"口の広さ70以上の器を1つ",test:p=>p.mouth>=70},
+ {text:"安定度65以上の器を1つ",test:p=>metrics(p).stability>=65},
+ {text:"容量200ml以上の器を1つ",test:p=>metrics(p).capacity>=200},
+ {text:"高さ65以上の器を1つ",test:p=>p.height>=65},
+ {text:"胴の張り70以上の器を1つ",test:p=>p.belly>=70},
+ {text:"高台45以上の器を1つ",test:p=>p.foot>=45}
+];
+function localDateStr(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function validDateStr(s,today){if(typeof s!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;const[y,m,d]=s.split("-").map(Number);const dt=new Date(y,m-1,d);return dt.getFullYear()===y&&dt.getMonth()===m-1&&dt.getDate()===d&&s<=(today||localDateStr());}
+function dailyIndex(dateStr){let h=0;for(const c of dateStr)h=(h*31+c.charCodeAt(0))>>>0;return h%DAILY.length;}
+function streak(dates,today){const set=new Set(dates);let cur=today||localDateStr();if(!set.has(cur)){const d=new Date(cur+"T12:00:00");d.setDate(d.getDate()-1);cur=localDateStr(d);if(!set.has(cur))return 0;}let n=0;while(set.has(cur)){n++;const d=new Date(cur+"T12:00:00");d.setDate(d.getDate()-1);cur=localDateStr(d);}return n;}
+const RANKS=["見習い","ろくろ引き","釉薬掛け","窯焚き","陶工","陶芸帖の主"];
+function rankIndex(ordersDone,shelfCount){const s=ordersDone*2+shelfCount;return s>=30?5:s>=22?4:s>=15?3:s>=8?2:s>=3?1:0;}
+function sanitize(raw,today){
+ const out={shelf:[],orders:[],daily:[]};
+ if(!raw||typeof raw!=="object")return out;
+ if(Array.isArray(raw.shelf)){for(const it of raw.shelf.slice(0,18)){
+   if(!it||typeof it!=="object")continue;
+   if(!TYPES.some(t=>t.id===it.type)||!GLAZES.some(g=>g.id===it.glaze))continue;
+   const p={type:it.type,glaze:it.glaze};
+   let ok=true;
+   for(const pr of PARAMS){const v=it[pr.id];if(typeof v!=="number"||!isFinite(v)||v<pr.min||v>pr.max){ok=false;break;}p[pr.id]=Math.round(v);}
+   if(!ok)continue;
+   if(typeof it.temp!=="number"||it.temp<1100||it.temp>1350)continue;
+   p.temp=Math.round(it.temp/10)*10;
+   p.fire=firing(GLAZES.find(g=>g.id===p.glaze),p.temp).id;
+   out.shelf.push(p);
+ }}
+ if(Array.isArray(raw.orders))out.orders=[...new Set(raw.orders.filter(id=>ORDERS.some(o=>o.id===id)))];
+ if(Array.isArray(raw.daily))out.daily=[...new Set(raw.daily.filter(s=>validDateStr(s,today)))].sort().slice(-400);
+ return out;
+}
+function pieceKey(p){return [p.type,p.glaze,p.height,p.belly,p.mouth,p.foot,Math.round(p.temp/30)].join("/");}
+function shade(hex,f){const n=parseInt(hex.slice(1),16);let r=(n>>16)&255,g=(n>>8)&255,b=n&255;
+ if(f<1){r*=f;g*=f;b*=f;}else{r+=(255-r)*(f-1);g+=(255-g)*(f-1);b+=(255-b)*(f-1);}
+ return "#"+[r,g,b].map(v=>Math.round(clamp(v,0,255)).toString(16).padStart(2,"0")).join("");}
+function vesselSVG(p,uid){
+ const g=GLAZES.find(x=>x.id===p.glaze)||GLAZES[0];
+ const fire=firing(g,p.temp).id;
+ const f=fire==="under"?1.22:fire==="over"?0.68:1;
+ const light=shade(g.light,f),base=shade(g.base,f),dark=shade(g.dark,f);
+ const cx=200,baseY=330;
+ let h=p.height*2.5; if(p.type==="sara")h=40+p.height*0.9; if(p.type==="kabin")h=p.height*2.9;
+ const bellyW=40+p.belly*1.55, mouthW=22+p.mouth*1.5, footW=18+p.foot*1.05;
+ const topY=baseY-h, bellyY=baseY-h*0.38;
+ const path=`M ${cx-mouthW} ${topY} C ${cx-mouthW-6} ${topY+h*0.22}, ${cx-bellyW} ${bellyY-h*0.18}, ${cx-bellyW} ${bellyY} C ${cx-bellyW} ${baseY-h*0.16}, ${cx-footW-14} ${baseY-16}, ${cx-footW} ${baseY-8} L ${cx+footW} ${baseY-8} C ${cx+footW+14} ${baseY-16}, ${cx+bellyW} ${baseY-h*0.16}, ${cx+bellyW} ${bellyY} C ${cx+bellyW} ${bellyY-h*0.18}, ${cx+mouthW+6} ${topY+h*0.22}, ${cx+mouthW} ${topY} Z`;
+ let seed=(p.height*7+p.belly*13+p.mouth*17+p.foot*19+p.temp)%997;
+ const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;};
+ let speck="";
+ const nSp=fire==="over"?46:26;
+ for(let i=0;i<nSp;i++){const x=cx-bellyW+ rnd()*bellyW*2, y=topY+10+rnd()*(h-24);speck+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(1+rnd()*2.2).toFixed(1)}" fill="${dark}" opacity="${fire==="over"?0.55:0.28}"/>`;}
+ const gloss=fire==="good"?0.5:fire==="under"?0.12:0.25;
+ return `<svg viewBox="0 0 400 360" role="img" aria-label="${g.name}の${(TYPES.find(t=>t.id===p.type)||{}).name||"器"}">
+ <defs><linearGradient id="g${uid}" x1="0" x2="1"><stop offset="0" stop-color="${dark}"/><stop offset=".32" stop-color="${light}"/><stop offset=".58" stop-color="${base}"/><stop offset="1" stop-color="${dark}"/></linearGradient>
+ <clipPath id="c${uid}"><path d="${path}"/></clipPath></defs>
+ <ellipse cx="${cx}" cy="${baseY+10}" rx="${bellyW+34}" ry="13" fill="#8a6f4d" opacity=".45"/>
+ <path d="${path}" fill="url(#g${uid})" stroke="${dark}" stroke-width="2"/>
+ <g clip-path="url(#c${uid})">${speck}<ellipse cx="${cx-bellyW*0.42}" cy="${topY+h*0.42}" rx="${bellyW*0.2}" ry="${h*0.34}" fill="#fff" opacity="${gloss}"/></g>
+ <ellipse cx="${cx}" cy="${topY}" rx="${mouthW}" ry="${Math.max(5,mouthW*0.13)}" fill="${dark}"/>
+ <ellipse cx="${cx}" cy="${topY}" rx="${mouthW*0.82}" ry="${Math.max(3.5,mouthW*0.09)}" fill="#241a12"/>
+ <rect x="${cx-footW}" y="${baseY-8}" width="${footW*2}" height="9" rx="3" fill="${dark}"/>
+ </svg>`;
+}
+if(typeof module!=="undefined"&&module.exports){module.exports={TYPES,GLAZES,PARAMS,ORDERS,DAILY,firing,metrics,dailyIndex,streak,rankIndex,sanitize,pieceKey,vesselSVG,validDateStr};}
+
+if(typeof document!=="undefined"){
+const KEY="tougei-cho-v1";
+let state=sanitize(null);
+try{state=sanitize(JSON.parse(localStorage.getItem(KEY)||"null"));}catch(e){state=sanitize(null);}
+let cur={type:"yunomi",glaze:"hagi",height:55,belly:62,mouth:70,foot:38,temp:1230};
+let lastRemoved=null,resetArm=false;
+const $=id=>document.getElementById(id);
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));return true;}catch(e){return false;}}
+function curPiece(){return{...cur,fire:firing(GLAZES.find(g=>g.id===cur.glaze),cur.temp).id};}
+function say(m){$("status").textContent=m;}
+function render(){
+ const p=curPiece(),g=GLAZES.find(x=>x.id===cur.glaze),m=metrics(p),fire=firing(g,cur.temp);
+ $("wheel").innerHTML=vesselSVG(p,"main");
+ $("readout").innerHTML=`<b>${g.name}の${TYPES.find(t=>t.id===cur.type).name}</b>　容量の目安 約${m.capacity}ml ／ 安定度 ${m.stability} ／ 口は胴の${m.mouthRatio}%<br>焼き上がり: <b>${fire.name}</b>（${g.name}の目安 ${g.ideal}℃、いま ${cur.temp}℃）`;
+ $("tempOut").textContent=cur.temp+"℃";
+ $("tempNote").textContent=fire.id==="good"?"釉薬に合った温度です。つやが出ます。":fire.id==="under"?`あと${g.ideal-30-cur.temp}℃ほど上げると、よく焼ける範囲に入ります。`:`${cur.temp-(g.ideal+30)}℃ほど下げると、よく焼ける範囲に戻ります。`;
+ // types
+ $("typeRow").innerHTML=TYPES.map(t=>{
+   const locked=state.orders.length<t.need;
+   return `<button class="btn" type="button" data-type="${t.id}" aria-pressed="${cur.type===t.id}" ${locked?"disabled":""}>${t.name}${locked?`（注文${t.need}件で開く）`:""}</button>`;}).join("");
+ $("typeRow").querySelectorAll("[data-type]").forEach(b=>b.onclick=()=>{cur.type=b.dataset.type;render();});
+ // glazes
+ $("glazeGrid").innerHTML=GLAZES.map(x=>{
+   const locked=state.shelf.length<x.need;
+   return `<button class="glaze" type="button" data-glaze="${x.id}" aria-pressed="${cur.glaze===x.id}" ${locked?"disabled":""}><i style="background:linear-gradient(90deg,${x.dark},${x.light},${x.base})"></i><b>${x.name}</b><br><span>${locked?`棚${x.need}個で開く`:x.note+"・"+x.ideal+"℃"}</span></button>`;}).join("");
+ $("glazeGrid").querySelectorAll("[data-glaze]").forEach(b=>b.onclick=()=>{cur.glaze=b.dataset.glaze;render();});
+ // orders
+ $("orderList").innerHTML=ORDERS.map(o=>{
+   const done=state.orders.includes(o.id),ready=!done&&o.test(p);
+   return `<li class="${done?"done":ready?"ready":""}"><span class="mark">${done?"済":ready?"いま焼けば":"未"}</span> ${o.text}</li>`;}).join("");
+ // daily
+ const today=localDateStr(),d=DAILY[dailyIndex(today)],doneToday=state.daily.includes(today);
+ $("dailyText").innerHTML=`今日は「<b>${d.text}</b>」${doneToday?"（達成済み）":d.test(p)?"（いまの器で達成できます）":""}。連続 ${streak(state.daily)}日 ／ 通算 ${state.daily.length}日`;
+ // rank
+ $("rankLine").innerHTML=`<span>位 <b>${RANKS[rankIndex(state.orders.length,state.shelf.length)]}</b></span><span>注文 ${state.orders.length}/${ORDERS.length}件</span><span>棚の器 ${state.shelf.length}/18個</span><span>今日の注文 連続${streak(state.daily)}日</span>`;
+ // shelf
+ $("shelfEmpty").style.display=state.shelf.length?"none":"";
+ $("shelf").innerHTML=state.shelf.map((it,i)=>{
+   const gg=GLAZES.find(x=>x.id===it.glaze),tt=TYPES.find(x=>x.id===it.type);
+   return `<div class="piece">${vesselSVG(it,"s"+i)}<p>${gg.name}の${tt.name}<br>${it.temp}℃・${firing(gg,it.temp).name}</p><button class="btn" type="button" data-remove="${i}">棚から下ろす</button></div>`;}).join("");
+ $("shelf").querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{
+   const idx=Number(b.dataset.remove);const removed=state.shelf[idx];
+   state.shelf.splice(idx,1);
+   if(!save()){state.shelf.splice(idx,0,removed);say("保存できなかったので、器は棚に戻しました。");return;}
+   lastRemoved={piece:removed,index:idx};$("undoBtn").disabled=false;
+   say("器を棚から下ろしました。「戻す」で元に戻せます。");render();});
+ $("undoBtn").disabled=!lastRemoved;
+}
+// sliders
+$("sliders").innerHTML=PARAMS.map(pr=>`<label class="ctl" for="sl-${pr.id}">${pr.name} <output id="out-${pr.id}"></output></label><input type="range" id="sl-${pr.id}" min="${pr.min}" max="${pr.max}" step="1" value="${pr.def}">`).join("");
+for(const pr of PARAMS){const el=$("sl-"+pr.id);const sync=()=>{$("out-"+pr.id).textContent=el.value;};sync();
+ el.addEventListener("input",()=>{cur[pr.id]=Number(el.value);sync();render();});}
+$("temp").addEventListener("input",e=>{cur.temp=Number(e.target.value);render();});
+$("shelveBtn").onclick=()=>{
+ const p=curPiece();
+ if(state.shelf.length>=18){say("棚がいっぱいです（18個）。どれか下ろしてから焼きましょう。");return;}
+ if(state.shelf.some(it=>pieceKey(it)===pieceKey(p))){say("同じ形・同じ釉薬の器がもう棚にあります。少し形を変えてみましょう。");return;}
+ const before=JSON.stringify(state);
+ state.shelf.push({type:p.type,glaze:p.glaze,height:p.height,belly:p.belly,mouth:p.mouth,foot:p.foot,temp:p.temp});
+ const newly=ORDERS.filter(o=>!state.orders.includes(o.id)&&o.test(p));
+ for(const o of newly)state.orders.push(o.id);
+ const today=localDateStr();let dailyHit=false;
+ if(!state.daily.includes(today)&&DAILY[dailyIndex(today)].test(p)){state.daily.push(today);state.daily.sort();dailyHit=true;}
+ if(!save()){state=JSON.parse(before);say("保存できなかったので、焼き上がりは記録されませんでした。");render();return;}
+ lastRemoved=null;
+ const g=GLAZES.find(x=>x.id===p.glaze);
+ let msg=`${g.name}の${TYPES.find(t=>t.id===p.type).name}が${firing(g,p.temp).name}状態で棚に入りました。`;
+ if(newly.length)msg+=` 注文${newly.length}件に応えました（${newly.map(o=>o.text).join("／")}）。`;
+ if(dailyHit)msg+=" 今日の注文も達成です。";
+ say(msg);render();
+};
+$("undoBtn").onclick=()=>{if(!lastRemoved)return;state.shelf.splice(Math.min(lastRemoved.index,state.shelf.length),0,lastRemoved.piece);
+ if(!save()){state.shelf.splice(state.shelf.indexOf(lastRemoved.piece),1);say("保存できなかったので戻せませんでした。");return;}
+ lastRemoved=null;say("器を棚に戻しました。");render();};
+$("svgBtn").onclick=()=>{
+ const blob=new Blob([vesselSVG(curPiece(),"dl")],{type:"image/svg+xml"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="tougei-cho.svg";a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000);say("いまの器をSVGで保存しました。");};
+$("copyBtn").onclick=async()=>{
+ const text=`陶芸帖: 位「${RANKS[rankIndex(state.orders.length,state.shelf.length)]}」、注文${state.orders.length}/${ORDERS.length}件、棚の器${state.shelf.length}個、今日の注文は連続${streak(state.daily)}日（通算${state.daily.length}日）`;
+ try{await navigator.clipboard.writeText(text);say("記録をコピーしました。");}catch(e){say(text);}};
+$("resetBtn").onclick=()=>{
+ if(!resetArm){resetArm=true;$("resetBtn").textContent="本当に消す（もう一度押す）";say("記録を消すには、もう一度押してください。");return;}
+ const before=JSON.stringify(state);state=sanitize(null);
+ if(!save()){state=JSON.parse(before);say("保存できなかったので、記録は消えていません。");return;}
+ resetArm=false;$("resetBtn").textContent="記録を消す";lastRemoved=null;say("記録を消しました。");render();};
+render();
+}
+</script>
+<script src="https://studysaltmuse.github.io/rating.js" defer></script>
+</body>
+</html>
